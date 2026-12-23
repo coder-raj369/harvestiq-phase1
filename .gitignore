@@ -1,0 +1,19 @@
+# Client data: never goes into Git (it has farmers' names and phone numbers)
+data/
+*.csv
+*.xls
+*.xlsx
+*.zip
+*.parquet
+*.duckdb
+
+# Passwords and keys
+.env
+.streamlit/secrets.toml
+
+# Files made by Python and the computer
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store

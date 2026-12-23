@@ -1,0 +1,41 @@
+# HarvestIQ Phase 1
+
+Data foundation and market analytics: load a year of purchase files, check every row, compare with public market prices, and show the result in a dashboard.
+
+## Set up (Python 3.11 or newer)
+
+Mac or Linux:
+
+```bash
+git clone https://github.com/coder-raj369/harvestiq-phase1.git
+cd harvestiq-phase1
+make setup
+make test
+```
+
+Windows (PowerShell), after cloning:
+
+```powershell
+py -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m pytest
+```
+
+## Folders
+
+| Folder | What goes in it |
+|---|---|
+| `pipeline/` | Loading and checking the files |
+| `sql/` | SQL that builds the clean tables |
+| `metrics/` | Each measure, defined once |
+| `notebooks/` | Exploration only |
+| `dashboard/` | Streamlit app |
+| `tests/` | Automatic tests |
+| `data/raw/`, `data/clean/` | Data on your own computer only, never in Git |
+
+## Team rules
+
+1. Never commit straight to `main`. Make a branch for each task, for example `task/load-files`.
+2. Open a pull request and ask one teammate to review it before merging.
+3. Commit your own work from your own GitHub account.
+4. Never commit data files, names, phone numbers, passwords or keys. Clear notebook outputs first.
