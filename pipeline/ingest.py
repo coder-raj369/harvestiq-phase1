@@ -78,6 +78,7 @@ RAW_CHECKS = pa.DataFrameSchema({
 # What the loaded rows must look like after the corrections.
 CLEAN_CHECKS = pa.DataFrameSchema({
     "txn_no": pa.Column(str, unique=True),
+    "party_code": text(r"^([A-Z]\d+|Unknown)$"),
     "quintals": pa.Column(float, pa.Check.gt(0)),
     "rate_per_quintal": pa.Column(float, pa.Check.in_range(2000, 10000)),
     "moisture": pa.Column(float, pa.Check.in_range(0, 30), nullable=True),
