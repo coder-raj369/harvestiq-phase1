@@ -21,6 +21,29 @@ py -m venv .venv
 .venv\Scripts\python -m pytest
 ```
 
+## Load the files
+
+Put the twelve monthly CSV files in `data/raw/`, then run:
+
+```bash
+make ingest
+```
+
+It checks every column, applies the agreed corrections, and prints how many rows were loaded or set aside for each file. If a check fails, the run stops and says which column. It also confirms that the raw files did not change.
+
+The results go to `data/clean/`:
+
+| File | What it holds |
+|---|---|
+| `transactions.parquet` | The loaded rows, with codes only (no names, phones or villages) |
+| `row_audit.parquet` | What happened to every row, and why |
+| `load_log.csv` | The row counts and checksums of each file |
+| `run_log.txt` | What the run printed |
+
+At the end, the run searches the results and the repository for names, phone numbers and villages. The rules are in [docs/units_and_codes.md](docs/units_and_codes.md).
+
+The rows as received are kept in `data/loaded/raw_table.parquet`. That file has names and phone numbers, so it stays on your computer, like everything in `data/`.
+
 ## Folders
 
 | Folder | What goes in it |
